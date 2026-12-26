@@ -1,0 +1,29 @@
+[
+    {
+        "tag": "input",
+        "type": "text",
+        "id": "username",
+        "name": "username",
+        "placeholder": null,
+        "text": "",
+        "required": false
+    },
+    {
+        "tag": "input",
+        "type": "password",
+        "id": "password",
+        "name": "password",
+        "placeholder": null,
+        "text": "",
+        "required": false
+    },
+    {
+        "tag": "button",
+        "type": "submit",
+        "id": "",
+        "name": null,
+        "placeholder": null,
+        "text": " Login",
+        "required": false
+    }
+]
