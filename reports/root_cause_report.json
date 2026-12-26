@@ -1,0 +1,57 @@
+[
+    {
+        "test_id": "TC_LOGIN_003",
+        "bug_title": "Invalid Password Grants Access",
+        "bug_description": "User is successfully logged into the secure area when providing a valid username and an invalid password.",
+        "expected": "Login failure with an appropriate error message.",
+        "actual": "Login success with message 'You logged into a secure area!'.",
+        "possible_root cause": "Authentication logic may be validating only the username while ignoring the password field entirely.",
+        "severity": "Critical",
+        "recommended_fix": "Update the authentication backend service to validate both username and password parameters against the database before issuing a session.",
+        "confidence_level": "High"
+    },
+    {
+        "test_id": "TC_LOGIN_004",
+        "bug_title": "Empty Credentials Grant Access",
+        "bug_description": "User is successfully logged into the secure area when both username and password fields are left empty.",
+        "expected": "Login failure indicating that credentials cannot be empty.",
+        "actual": "Login success with message 'You logged into a secure area!'.",
+        "possible_root cause": "Missing input validation on the frontend and backend allowing null or empty strings to bypass authentication checks.",
+        "severity": "Critical",
+        "recommended_fix": "Implement strict input validation on both client and server sides to reject empty or null credential submissions.",
+        "confidence_level": "High"
+    },
+    {
+        "test_id": "TC_LOGIN_005",
+        "bug_title": "Empty Username Grants Access",
+        "bug_description": "User is successfully logged into the secure area when the username is empty and a valid password is provided.",
+        "expected": "Login failure indicating a missing username.",
+        "actual": "Login success with message 'You logged into a secure area!'.",
+        "possible_root cause": "Authentication logic may be validating only the password field or treating an empty username as a default/guest user.",
+        "severity": "Critical",
+        "recommended_fix": "Ensure the authentication check strictly requires a non-empty username alongside the valid password.",
+        "confidence_level": "High"
+    },
+    {
+        "test_id": "TC_LOGIN_006",
+        "bug_title": "Empty Password Grants Access",
+        "bug_description": "User is successfully logged into the secure area when a valid username is provided and the password field is empty.",
+        "expected": "Login failure indicating a missing password.",
+        "actual": "Login success with message 'You logged into a secure area!'.",
+        "possible_root cause": "Authentication logic may be validating only the username field while treating an empty password as optional or bypassing password verification.",
+        "severity": "Critical",
+        "recommended_fix": "Ensure the authentication check strictly requires a non-empty password alongside the valid username.",
+        "confidence_level": "High"
+    },
+    {
+        "test_id": "TC_LOGIN_009",
+        "bug_title": "Password Case Sensitivity Ignored",
+        "bug_description": "User is successfully logged into the secure area when providing a password with incorrect casing.",
+        "expected": "Login failure due to strict password case sensitivity.",
+        "actual": "Login success with message 'You logged into a secure area!'.",
+        "possible_root cause": "Password comparison query or function in the backend is either case-insensitive or the password validation is ignoring the password input.",
+        "severity": "High",
+        "recommended_fix": "Update the password comparison logic to perform a case-sensitive check against the stored hash.",
+        "confidence_level": "Medium"
+    }
+]
