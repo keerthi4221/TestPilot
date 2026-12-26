@@ -1,0 +1,72 @@
+[
+    {
+        "test_id": "TC_LOGIN_001",
+        "description": "Login with valid demo credentials",
+        "username": "tomsmith",
+        "password": "SuperSecretPassword!",
+        "expected_result": "success"
+    },
+    {
+        "test_id": "TC_LOGIN_002",
+        "description": "Login with invalid username and valid password",
+        "username": "invalidUser",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_003",
+        "description": "Login with valid username and invalid password",
+        "username": "tomsmith",
+        "password": "WrongPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_004",
+        "description": "Login with both username and password empty",
+        "username": "",
+        "password": "",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_005",
+        "description": "Login with empty username and valid password",
+        "username": "",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_006",
+        "description": "Login with valid username and empty password",
+        "username": "tomsmith",
+        "password": "",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_007",
+        "description": "Login with case sensitivity check on username",
+        "username": "TomSmith",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_008",
+        "description": "Login with leading and trailing whitespaces in username",
+        "username": " tomsmith ",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_009",
+        "description": "Login with case sensitivity check on password",
+        "username": "tomsmith",
+        "password": "supersecretpassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC_LOGIN_010",
+        "description": "Login with SQL injection attempt in username field",
+        "username": "'OR 1=1 --",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    }
+]
