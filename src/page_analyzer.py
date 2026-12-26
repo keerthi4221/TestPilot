@@ -7,7 +7,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(headless=False)
     page = browser.new_page()
 
-    page.goto("https://the-internet.herokuapp.com/login")
+    page.goto("http://127.0.0.1:5000/login")
 
     elements = page.locator(
         "input, button, select, textarea"
@@ -34,4 +34,5 @@ with sync_playwright() as p:
     print("Page analysis saved successfully!")
 
     browser.close()
+
 
