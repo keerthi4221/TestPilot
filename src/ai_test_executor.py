@@ -1,10 +1,10 @@
-
+﻿
 import json
 import os
 from playwright.sync_api import sync_playwright
 
 # Load AI-generated test cases
-with open("generated_test_cases.json", "r",
+with open("data/generated_test_cases.json", "r",
           encoding="utf-8") as file:
     test_cases = json.load(file)
 
@@ -22,7 +22,7 @@ for test in test_cases:
         raise ValueError("Invalid expected result")
 
 # Create screenshot folder
-os.makedirs("ai_screenshots", exist_ok=True)
+os.makedirs("screenshots/ai_screenshots", exist_ok=True)
 
 results = []
 passed = 0
@@ -38,7 +38,7 @@ with sync_playwright() as p:
         context = browser.new_context()
         page = context.new_page()
 
-        screenshot = f"ai_screenshots/test_{index}.png"
+        screenshot = f"screenshots/ai_screenshots/test_{index}.png"
         actual = "unknown"
 
         try:
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     browser.close()
 
 # Save testing report
-with open("ai_test_results.json", "w",
+with open("reports/ai_test_results.json", "w",
           encoding="utf-8") as file:
     json.dump(results, file, indent=4)
 
@@ -115,3 +115,4 @@ print("Errors:", errors)
 print("Pass Percentage:", passed / len(test_cases) * 100)
 
 print("\nTest report saved successfully!")
+

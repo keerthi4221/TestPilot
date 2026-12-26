@@ -1,4 +1,4 @@
-
+﻿
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
@@ -22,8 +22,9 @@ with sync_playwright() as p:
     else:
         print("TEST FAILED: Login unsuccessful")
 
-    page.screenshot(path="login_result.png")
+    page.screenshot(path="screenshots/login_result.png")
 
     page.wait_for_timeout(5000)
 
     browser.close()
+

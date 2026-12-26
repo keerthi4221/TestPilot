@@ -1,4 +1,4 @@
-
+﻿
 from playwright.sync_api import sync_playwright
 import json
 
@@ -28,9 +28,10 @@ with sync_playwright() as p:
 
     print(json.dumps(elements, indent=4))
 
-    with open("page_elements.json", "w", encoding="utf-8") as file:
+    with open("data/page_elements.json", "w", encoding="utf-8") as file:
         json.dump(elements, file, indent=4)
 
     print("Page analysis saved successfully!")
 
     browser.close()
+

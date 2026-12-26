@@ -6,7 +6,7 @@
         "actual": "success",
         "status": "PASSED",
         "message": " You logged into a secure area!\n\u00d7",
-        "screenshot": "ai_screenshots/test_1.png"
+        "screenshot": "screenshots/ai_screenshots/test_1.png"
     },
     {
         "test_id": "TC_LOGIN_002",
@@ -15,7 +15,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your username is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_2.png"
+        "screenshot": "screenshots/ai_screenshots/test_2.png"
     },
     {
         "test_id": "TC_LOGIN_003",
@@ -24,7 +24,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your password is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_3.png"
+        "screenshot": "screenshots/ai_screenshots/test_3.png"
     },
     {
         "test_id": "TC_LOGIN_004",
@@ -33,7 +33,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your username is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_4.png"
+        "screenshot": "screenshots/ai_screenshots/test_4.png"
     },
     {
         "test_id": "TC_LOGIN_005",
@@ -42,7 +42,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your username is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_5.png"
+        "screenshot": "screenshots/ai_screenshots/test_5.png"
     },
     {
         "test_id": "TC_LOGIN_006",
@@ -51,7 +51,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your password is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_6.png"
+        "screenshot": "screenshots/ai_screenshots/test_6.png"
     },
     {
         "test_id": "TC_LOGIN_007",
@@ -60,7 +60,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your username is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_7.png"
+        "screenshot": "screenshots/ai_screenshots/test_7.png"
     },
     {
         "test_id": "TC_LOGIN_008",
@@ -69,7 +69,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your username is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_8.png"
+        "screenshot": "screenshots/ai_screenshots/test_8.png"
     },
     {
         "test_id": "TC_LOGIN_009",
@@ -78,7 +78,7 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your password is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_9.png"
+        "screenshot": "screenshots/ai_screenshots/test_9.png"
     },
     {
         "test_id": "TC_LOGIN_010",
@@ -87,6 +87,6 @@
         "actual": "failure",
         "status": "PASSED",
         "message": " Your username is invalid!\n\u00d7",
-        "screenshot": "ai_screenshots/test_10.png"
+        "screenshot": "screenshots/ai_screenshots/test_10.png"
     }
 ]

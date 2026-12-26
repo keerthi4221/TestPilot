@@ -1,4 +1,4 @@
-
+﻿
 import os
 import json
 from dotenv import load_dotenv
@@ -14,7 +14,7 @@ if not api_key:
 
 client = genai.Client(api_key=api_key)
 
-with open("page_elements.json", "r", encoding="utf-8") as file:
+with open("data/page_elements.json", "r", encoding="utf-8") as file:
     elements = json.load(file)
 
 prompt = f"""
@@ -61,7 +61,7 @@ test_cases = json.loads(response.text)
 if not isinstance(test_cases, list):
     raise ValueError("Expected a JSON array of test cases")
 
-with open("generated_test_cases.json", "w",
+with open("data/generated_test_cases.json", "w",
           encoding="utf-8") as file:
     json.dump(test_cases, file, indent=4)
 
@@ -72,3 +72,4 @@ for test in test_cases:
     print(json.dumps(test, indent=4))
 
 print("\nTest cases saved successfully!")
+

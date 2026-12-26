@@ -1,4 +1,4 @@
-
+﻿
 from playwright.sync_api import sync_playwright
 
 test_cases = [
@@ -42,7 +42,7 @@ with sync_playwright() as p:
             print(f"{test_id}: FAILED")
             failed += 1
 
-        page.screenshot(path=f"{test_id}_result.png")
+        page.screenshot(path=f"screenshots/{test_id}_result.png")
 
     browser.close()
 
@@ -51,3 +51,4 @@ print("Total Tests:", len(test_cases))
 print("Passed:", passed)
 print("Failed:", failed)
 print("Pass Percentage:", passed / len(test_cases) * 100)
+

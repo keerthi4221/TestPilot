@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+﻿from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
 
@@ -10,8 +10,9 @@ with sync_playwright() as p:
 
     print("Website Title:", page.title())
 
-    page.screenshot(path="first_screenshot.png")
+    page.screenshot(path="screenshots/first_screenshot.png")
 
     page.wait_for_timeout(5000)
 
     browser.close()
+
