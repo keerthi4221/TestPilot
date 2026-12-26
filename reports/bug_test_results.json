@@ -1,0 +1,92 @@
+[
+    {
+        "test_id": "TC_LOGIN_001",
+        "description": "Login with valid demo credentials",
+        "expected": "success",
+        "actual": "success",
+        "status": "PASSED",
+        "message": "You logged into a secure area!",
+        "screenshot": "screenshots/bug_screenshots/test_1.png"
+    },
+    {
+        "test_id": "TC_LOGIN_002",
+        "description": "Login with invalid username and valid password",
+        "expected": "failure",
+        "actual": "failure",
+        "status": "PASSED",
+        "message": "Your username is invalid!",
+        "screenshot": "screenshots/bug_screenshots/test_2.png"
+    },
+    {
+        "test_id": "TC_LOGIN_003",
+        "description": "Login with valid username and invalid password",
+        "expected": "failure",
+        "actual": "success",
+        "status": "FAILED",
+        "message": "You logged into a secure area!",
+        "screenshot": "screenshots/bug_screenshots/test_3.png"
+    },
+    {
+        "test_id": "TC_LOGIN_004",
+        "description": "Login with both username and password empty",
+        "expected": "failure",
+        "actual": "success",
+        "status": "FAILED",
+        "message": "You logged into a secure area!",
+        "screenshot": "screenshots/bug_screenshots/test_4.png"
+    },
+    {
+        "test_id": "TC_LOGIN_005",
+        "description": "Login with empty username and valid password",
+        "expected": "failure",
+        "actual": "success",
+        "status": "FAILED",
+        "message": "You logged into a secure area!",
+        "screenshot": "screenshots/bug_screenshots/test_5.png"
+    },
+    {
+        "test_id": "TC_LOGIN_006",
+        "description": "Login with valid username and empty password",
+        "expected": "failure",
+        "actual": "success",
+        "status": "FAILED",
+        "message": "You logged into a secure area!",
+        "screenshot": "screenshots/bug_screenshots/test_6.png"
+    },
+    {
+        "test_id": "TC_LOGIN_007",
+        "description": "Login with case sensitivity check on username",
+        "expected": "failure",
+        "actual": "failure",
+        "status": "PASSED",
+        "message": "Your username is invalid!",
+        "screenshot": "screenshots/bug_screenshots/test_7.png"
+    },
+    {
+        "test_id": "TC_LOGIN_008",
+        "description": "Login with leading and trailing whitespaces in username",
+        "expected": "failure",
+        "actual": "failure",
+        "status": "PASSED",
+        "message": "Your username is invalid!",
+        "screenshot": "screenshots/bug_screenshots/test_8.png"
+    },
+    {
+        "test_id": "TC_LOGIN_009",
+        "description": "Login with case sensitivity check on password",
+        "expected": "failure",
+        "actual": "success",
+        "status": "FAILED",
+        "message": "You logged into a secure area!",
+        "screenshot": "screenshots/bug_screenshots/test_9.png"
+    },
+    {
+        "test_id": "TC_LOGIN_010",
+        "description": "Login with SQL injection attempt in username field",
+        "expected": "failure",
+        "actual": "failure",
+        "status": "PASSED",
+        "message": "Your username is invalid!",
+        "screenshot": "screenshots/bug_screenshots/test_10.png"
+    }
+]
