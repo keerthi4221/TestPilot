@@ -1,0 +1,74 @@
+[
+    {
+        "group_id": "GROUP_AUTH_BYPASS",
+        "shared_root_cause_hypothesis": "The authentication validation logic on the backend or frontend is bypassed entirely, allowing any input combination to trigger a successful login session.",
+        "test_cases": [
+            {
+                "test_id": "TC003",
+                "bug_title": "Invalid Password Grants Access",
+                "bug_description": "User is able to log into the secure area successfully when entering a valid username and an invalid password.",
+                "expected_behavior": "Login should fail and an error message should be displayed.",
+                "actual_behavior": "Login succeeded with the message 'You logged into a secure area!'.",
+                "possible_root_cause": "Authentication check for password matching is omitted or returning a constant true value.",
+                "severity": "Critical",
+                "recommended_fix": "Implement proper password hashing and comparison logic against the database record for the given username.",
+                "confidence_level": "High"
+            },
+            {
+                "test_id": "TC004",
+                "bug_title": "Empty Credentials Grant Access",
+                "bug_description": "User is able to log into the secure area successfully when both username and password fields are left empty.",
+                "expected_behavior": "Login should fail due to missing credentials, prompting the user to fill in the required fields.",
+                "actual_behavior": "Login succeeded with the message 'You logged into a secure area!'.",
+                "possible_root_cause": "Validation checks for empty input fields are missing prior to processing the login request.",
+                "severity": "Critical",
+                "recommended_fix": "Add mandatory field validation on both client and server sides to prevent submission of empty credentials.",
+                "confidence_level": "High"
+            },
+            {
+                "test_id": "TC005",
+                "bug_title": "Empty Username Grants Access",
+                "bug_description": "User is able to log into the secure area successfully when the username field is empty and a valid password is provided.",
+                "expected_behavior": "Login should fail due to missing username.",
+                "actual_behavior": "Login succeeded with the message 'You logged into a secure area!'.",
+                "possible_root_cause": "Backend logic does not validate if the username parameter is null or empty before executing the login flow.",
+                "severity": "Critical",
+                "recommended_fix": "Ensure the username is checked for emptiness and exists in the user store before authenticating.",
+                "confidence_level": "High"
+            },
+            {
+                "test_id": "TC006",
+                "bug_title": "Empty Password Grants Access",
+                "bug_description": "User is able to log into the secure area successfully when a valid username is provided and the password field is left empty.",
+                "expected_behavior": "Login should fail due to missing password.",
+                "actual_behavior": "Login succeeded with the message 'You logged into a secure area!'.",
+                "possible_root_cause": "Backend logic does not validate if the password parameter is null or empty before executing the login flow.",
+                "severity": "Critical",
+                "recommended_fix": "Ensure the password field is validated for emptiness and matches the expected credential.",
+                "confidence_level": "High"
+            },
+            {
+                "test_id": "TC008",
+                "bug_title": "Case-Insensitive Password Grants Access",
+                "bug_description": "User is able to log into the secure area successfully when providing an uppercase password instead of the expected case-sensitive password.",
+                "expected_behavior": "Login should fail due to password case mismatch.",
+                "actual_behavior": "Login succeeded with the message 'You logged into a secure area!'.",
+                "possible_root_cause": "Password comparison is implemented using a case-insensitive check or password hashing is improperly normalized.",
+                "severity": "High",
+                "recommended_fix": "Ensure password validation strictly enforces case sensitivity during string comparison.",
+                "confidence_level": "High"
+            },
+            {
+                "test_id": "TC010",
+                "bug_title": "Password with Whitespaces Grants Access",
+                "bug_description": "User is able to log into the secure area successfully when the password contains leading and trailing whitespaces.",
+                "expected_behavior": "Login should fail due to incorrect password formatting/mismatch, or whitespaces should be automatically trimmed before validation.",
+                "actual_behavior": "Login succeeded with the message 'You logged into a secure area!'.",
+                "possible_root_cause": "Input sanitization (trimming whitespaces) is missing, or the backend treats padded passwords as matching due to a loose comparison rule.",
+                "severity": "Medium",
+                "recommended_fix": "Apply trim() functions to input credentials on the backend or explicitly reject padded inputs.",
+                "confidence_level": "High"
+            }
+        ]
+    }
+]

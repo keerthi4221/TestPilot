@@ -1,0 +1,21 @@
+{
+    "project": "TestPilot",
+    "evaluation": "Bug Fix and Regression Testing",
+    "matching_test_ids": true,
+    "before_fix": {
+        "total_tests": 10,
+        "passed": 4,
+        "failed": 6,
+        "errors": 0,
+        "pass_rate": 40.0
+    },
+    "after_fix": {
+        "total_tests": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "pass_rate": 100.0
+    },
+    "pass_rate_improvement_percentage_points": 60.0,
+    "failed_tests_reduced": 6
+}

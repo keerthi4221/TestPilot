@@ -10,6 +10,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPORTS = BASE_DIR / "reports"
 SCREENSHOTS = BASE_DIR / "screenshots"
+EVALUATION = BASE_DIR / "evaluation"
 
 st.set_page_config(
     page_title="TestPilot",
@@ -42,13 +43,16 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-def load_json(filename):
+def load_json(filename, directory=REPORTS):
 
-    path = REPORTS / filename
+    path = directory / filename
 
     if path.exists():
-        with open(path, encoding="utf-8-sig") as file:
-            return json.load(file)
+        try:
+            with open(path, encoding="utf-8-sig") as file:
+                return json.load(file)
+        except (OSError, json.JSONDecodeError) as error:
+            st.error(f"Unable to read {filename}: {error}")
 
     return None
 
@@ -70,6 +74,7 @@ with st.sidebar:
             "Root Cause Analysis",
             "AI Agent Activity",
             "Screenshot Evidence",
+            "Performance Evaluation",
             "Reports"
         ]
     )
@@ -111,6 +116,11 @@ agent = load_json("agent_report.json") or {}
 pipeline = load_json("pipeline_report.json") or {}
 root_causes = load_json("root_cause_report.json") or []
 
+performance = load_json(
+    "performance_report.json",
+    EVALUATION
+) or {}
+
 total = len(results)
 
 passed = sum(
@@ -126,6 +136,12 @@ errors = sum(
 )
 
 pass_rate = (passed / total * 100) if total else 0
+
+colors = {
+    "Passed": "#22c55e",
+    "Failed": "#ef4444",
+    "Errors": "#f59e0b"
+}
 
 
 # Overview
@@ -203,12 +219,6 @@ if page == "Overview":
             "Status": ["Passed", "Failed", "Errors"],
             "Count": [passed, failed, errors]
         })
-
-        colors = {
-            "Passed": "#22c55e",
-            "Failed": "#ef4444",
-            "Errors": "#f59e0b"
-        }
 
         with left:
 
@@ -318,6 +328,11 @@ elif page == "Root Cause Analysis":
         "AI-generated findings require developer verification."
     )
 
+    st.caption(
+        "This report reflects the most recent root cause analysis, "
+        "which may precede the regression test run."
+    )
+
     if root_causes:
 
         st.warning(
@@ -403,6 +418,254 @@ elif page == "Screenshot Evidence":
         st.info("No screenshots available.")
 
 
+# Performance Evaluation
+elif page == "Performance Evaluation":
+
+    st.header("Performance Evaluation")
+
+    st.caption(
+        "Bug Fix Validation and Regression Testing"
+    )
+
+    if performance:
+
+        before = performance["before_fix"]
+        after = performance["after_fix"]
+
+        improvement = performance[
+            "pass_rate_improvement_percentage_points"
+        ]
+
+        reduced = performance["failed_tests_reduced"]
+
+        st.subheader("Performance Summary")
+
+        c1, c2, c3, c4 = st.columns(4)
+
+        c1.metric(
+            "Before Fix",
+            f"{before['pass_rate']:.1f}%"
+        )
+
+        c2.metric(
+            "After Fix",
+            f"{after['pass_rate']:.1f}%"
+        )
+
+        c3.metric(
+            "Pass Rate Improvement",
+            f"{improvement:+.1f} pp"
+        )
+
+        c4.metric(
+            "Failed Test Reduction",
+            reduced
+        )
+
+        st.divider()
+
+        st.subheader("Before vs After Comparison")
+
+        comparison = pd.DataFrame({
+            "Metric": [
+                "Total Tests",
+                "Passed",
+                "Failed",
+                "Errors",
+                "Pass Rate (%)"
+            ],
+            "Before Fix": [
+                before["total_tests"],
+                before["passed"],
+                before["failed"],
+                before["errors"],
+                before["pass_rate"]
+            ],
+            "After Fix": [
+                after["total_tests"],
+                after["passed"],
+                after["failed"],
+                after["errors"],
+                after["pass_rate"]
+            ]
+        })
+
+        st.dataframe(
+            comparison,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.divider()
+
+        left, right = st.columns(2)
+
+        comparison_chart = pd.DataFrame({
+            "Stage": [
+                "Before Fix",
+                "Before Fix",
+                "Before Fix",
+                "After Fix",
+                "After Fix",
+                "After Fix"
+            ],
+            "Status": [
+                "Passed",
+                "Failed",
+                "Errors",
+                "Passed",
+                "Failed",
+                "Errors"
+            ],
+            "Count": [
+                before["passed"],
+                before["failed"],
+                before["errors"],
+                after["passed"],
+                after["failed"],
+                after["errors"]
+            ]
+        })
+
+        with left:
+
+            fig = px.bar(
+                comparison_chart,
+                x="Stage",
+                y="Count",
+                color="Status",
+                barmode="group",
+                text="Count",
+                color_discrete_map=colors,
+                title="Regression Testing Comparison"
+            )
+
+            fig.update_layout(
+                template="plotly_dark",
+                yaxis_title="Number of Tests"
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+        with right:
+
+            rate_data = pd.DataFrame({
+                "Stage": ["Before Fix", "After Fix"],
+                "Pass Rate": [
+                    before["pass_rate"],
+                    after["pass_rate"]
+                ]
+            })
+
+            fig = px.bar(
+                rate_data,
+                x="Stage",
+                y="Pass Rate",
+                color="Stage",
+                text="Pass Rate",
+                color_discrete_map={
+                    "Before Fix": "#ef4444",
+                    "After Fix": "#22c55e"
+                },
+                title="Pass Rate Improvement"
+            )
+
+            fig.update_traces(
+                texttemplate="%{y:.1f}%",
+                textposition="outside"
+            )
+
+            fig.update_layout(
+                template="plotly_dark",
+                yaxis_range=[0, 115],
+                yaxis_title="Pass Rate (%)",
+                showlegend=False
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+        st.divider()
+
+        st.subheader("Regression Testing Results")
+
+        if (
+            after["total_tests"] > 0
+            and after["passed"] == after["total_tests"]
+            and after["failed"] == 0
+            and after["errors"] == 0
+        ):
+
+            st.success(
+                "Regression testing completed successfully. "
+                "All recorded test cases passed after bug fixing."
+            )
+
+        else:
+
+            st.warning(
+                "Some regression tests require further investigation."
+            )
+
+        st.markdown(f"""
+        - **Total regression tests:** {after['total_tests']}
+        - **Passed tests:** {after['passed']}
+        - **Failed tests:** {after['failed']}
+        - **Execution errors:** {after['errors']}
+        - **Pass rate improvement:** {improvement:.1f} percentage points
+        - **Reduction in failed tests:** {reduced}
+        """)
+
+        if performance.get("matching_test_ids"):
+
+            st.info(
+                "Before-fix and after-fix test IDs match. "
+                "Identical inputs and expected outcomes "
+                "require separate verification."
+            )
+
+        st.caption(
+            "These results describe the controlled local demo "
+            "and do not establish accuracy across all websites."
+        )
+
+        st.divider()
+
+        st.subheader("Download Evaluation Reports")
+
+        for filename in [
+            "performance_report.json",
+            "before_fix_results.json",
+            "after_fix_results.json",
+            "evaluation_test_cases.json",
+            "before_fix_root_causes.json"
+        ]:
+
+            file_path = EVALUATION / filename
+
+            if file_path.exists():
+
+                st.download_button(
+                    label=f"Download {filename}",
+                    data=file_path.read_bytes(),
+                    file_name=filename,
+                    mime="application/json",
+                    key=f"evaluation_{filename}"
+                )
+
+    else:
+
+        st.info(
+            "No performance evaluation report available. "
+            "Run src/performance_evaluator.py first."
+        )
+
+
 # Reports
 elif page == "Reports":
 
@@ -420,11 +683,35 @@ elif page == "Reports":
                 label=f"Download {report.name}",
                 data=report.read_bytes(),
                 file_name=report.name,
-                mime="application/json"
+                mime="application/json",
+                key=f"report_{report.name}"
             )
 
     else:
         st.info("No reports available.")
+
+    st.divider()
+
+    st.subheader("Performance Evaluation Reports")
+
+    evaluation_files = sorted(
+        EVALUATION.glob("*.json")
+    )
+
+    if evaluation_files:
+
+        for report in evaluation_files:
+
+            st.download_button(
+                label=f"Download {report.name}",
+                data=report.read_bytes(),
+                file_name=report.name,
+                mime="application/json",
+                key=f"eval_report_{report.name}"
+            )
+
+    else:
+        st.info("No evaluation reports available.")
 
 
 st.divider()

@@ -1,0 +1,72 @@
+[
+    {
+        "test_id": "TC001",
+        "description": "Login with valid demo credentials",
+        "username": "tomsmith",
+        "password": "SuperSecretPassword!",
+        "expected_result": "success"
+    },
+    {
+        "test_id": "TC002",
+        "description": "Login with invalid username and valid password",
+        "username": "wronguser",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC003",
+        "description": "Login with valid username and invalid password",
+        "username": "tomsmith",
+        "password": "WrongPassword123",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC004",
+        "description": "Login with both username and password empty",
+        "username": "",
+        "password": "",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC005",
+        "description": "Login with empty username and valid password",
+        "username": "",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC006",
+        "description": "Login with valid username and empty password",
+        "username": "tomsmith",
+        "password": "",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC007",
+        "description": "Login with uppercase username (case sensitivity test)",
+        "username": "TOMSMITH",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC008",
+        "description": "Login with uppercase password (case sensitivity test)",
+        "username": "tomsmith",
+        "password": "SUPERSECRETPASSWORD!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC009",
+        "description": "Login with leading and trailing whitespaces in username",
+        "username": " tomsmith ",
+        "password": "SuperSecretPassword!",
+        "expected_result": "failure"
+    },
+    {
+        "test_id": "TC010",
+        "description": "Login with leading and trailing whitespaces in password",
+        "username": "tomsmith",
+        "password": " SuperSecretPassword! ",
+        "expected_result": "failure"
+    }
+]

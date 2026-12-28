@@ -1,23 +1,23 @@
 {
-    "timestamp": "2026-12-26T14:09:06.197983",
+    "timestamp": "2026-12-26T14:23:02.415812",
     "target_url": "http://127.0.0.1:5000/login",
     "completed": true,
-    "total_duration_seconds": 55.02,
+    "total_duration_seconds": 51.74,
     "steps": [
         {
             "step": "Webpage Analysis",
             "status": "COMPLETED",
-            "duration_seconds": 19.93
+            "duration_seconds": 19.27
         },
         {
             "step": "AI Test Generation",
             "status": "COMPLETED",
-            "duration_seconds": 6.43
+            "duration_seconds": 5.26
         },
         {
             "step": "Agentic AI Testing",
             "status": "COMPLETED",
-            "duration_seconds": 28.52
+            "duration_seconds": 26.83
         }
     ]
 }
